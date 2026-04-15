@@ -7,53 +7,179 @@
   <title>Packages | Wanderlust Rwanda</title>
   <link rel="stylesheet" href="style.css" />
   <style>
+
+    /* =========================
+       PACKAGE TABS SECTION
+    ========================= */
     .pkg-tabs {
-      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      display: flex; 
+      gap: 8px; 
+      justify-content: center; 
+      flex-wrap: wrap;
       margin-bottom: 48px;
     }
+
     .pkg-tab {
-      padding: 12px 32px; border-radius: 40px;
+      padding: 12px 32px; 
+      border-radius: 40px;
       border: 1.5px solid var(--border);
-      background: var(--white); font-family: var(--font-body);
-      font-size: 0.95rem; font-weight: 700; color: var(--text);
-      cursor: pointer; transition: all var(--transition);
+      background: var(--white); 
+      font-family: var(--font-body);
+      font-size: 0.95rem; 
+      font-weight: 700; 
+      color: var(--text);
+      cursor: pointer; 
+      transition: all var(--transition);
     }
-    .pkg-tab:hover    { border-color: var(--primary); color: var(--primary); }
-    .pkg-tab.active   { background: var(--primary); color: var(--white); border-color: var(--primary); }
 
-    .pkg-pane { display: none; }
-    .pkg-pane.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 28px; }
+    .pkg-tab:hover{
+       border-color: var(--primary); 
+       color: var(--primary); 
+    }
 
+    .pkg-tab.active{ 
+      background: var(--primary); 
+      color: var(--white); 
+      border-color: var(--primary); 
+    }
+
+    /* =========================
+       PACKAGE PANES (GRID SWITCH)
+    ========================= */
+    .pkg-pane {
+       display: none; 
+    }
+
+    .pkg-pane.active {
+       display: grid; 
+       grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); 
+       gap: 28px; 
+    }
+
+    /* =========================
+       PACKAGE CARD DESIGN
+    ========================= */
     .pkg-card {
-      background: var(--white); border-radius: var(--radius-md);
-      overflow: hidden; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column;
+      background: var(--white); 
+      border-radius: var(--radius-md);
+      overflow: hidden; 
+      box-shadow: var(--shadow-sm);
+      display: flex; 
+      flex-direction: column;
       transition: transform var(--transition), box-shadow var(--transition);
     }
-    .pkg-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .pkg-card.featured { border: 2px solid var(--primary); }
-    .pkg-img { height: 200px; overflow: hidden; }
-    .pkg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-    .pkg-card:hover .pkg-img img { transform: scale(1.06); }
-    .pkg-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-    .pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .pkg-price { font-family: var(--font-head); font-size: 1.6rem; color: var(--primary); font-weight: 700; }
-    .pkg-price small { font-size: 0.75rem; font-family: var(--font-body); color: var(--text-muted); font-weight: 400; }
-    .pkg-body h3 { margin-bottom: 8px; }
-    .pkg-body p  { color: var(--text-muted); font-size: 0.92rem; flex: 1; margin-bottom: 16px; }
-    .pkg-includes { border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 16px; }
+
+    .pkg-card:hover {
+       transform: translateY(-6px); 
+       box-shadow: var(--shadow-lg); 
+    }
+
+    .pkg-card.featured {
+       border: 2px solid var(--primary); 
+    }
+
+    /* =========================
+       PACKAGE IMAGE SECTION
+    ========================= */
+    .pkg-img {
+       height: 200px; 
+       overflow: hidden; 
+    }
+
+    .pkg-img img {
+       width: 100%; 
+       height: 100%; 
+       object-fit: cover; 
+       transition: transform 0.5s; 
+    }
+      
+    .pkg-card:hover .pkg-img img {
+       transform: scale(1.06); 
+    }
+
+    /* =========================
+       PACKAGE CONTENT BODY
+    ========================= */
+    .pkg-body {
+       padding: 1.5rem; 
+       flex: 1; 
+       display: flex; 
+       flex-direction: column; 
+    }
+
+    .pkg-top {
+       display: flex; 
+       justify-content: space-between; 
+       align-items: flex-start; 
+       margin-bottom: 10px; 
+    }
+
+    .pkg-price {
+       font-family: var(--font-head); 
+       font-size: 1.6rem; 
+       color: var(--primary); 
+       font-weight: 700; 
+    }
+      
+    .pkg-price small {
+       font-size: 0.75rem; 
+       font-family: var(--font-body); 
+       color: var(--text-muted); 
+       font-weight: 400; 
+    }
+
+    .pkg-body h3 {
+       margin-bottom: 8px; 
+    }
+
+    .pkg-body p  {
+       color: var(--text-muted); 
+       font-size: 0.92rem; 
+       flex: 1; 
+       margin-bottom: 16px; 
+    }
+
+    /* =========================
+       PACKAGE INCLUDES LIST
+    ========================= */
+    .pkg-includes {
+       border-top: 1px solid var(--border); 
+       padding-top: 12px; 
+       margin-bottom: 16px; 
+    }
+
     .pkg-includes li {
-      font-size: 0.87rem; color: var(--text); padding: 4px 0;
-      display: flex; align-items: center; gap: 8px;
+      font-size: 0.87rem; 
+      color: var(--text); 
+      padding: 4px 0;
+      display: flex; 
+      align-items: center; 
+      gap: 8px;
     }
-    .pkg-includes li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+
+    .pkg-includes li::before {
+       content: '✓'; 
+       color: var(--primary); 
+       font-weight: 700; 
+    }
+
+    /* =========================
+       BADGE STYLES
+    ========================= */
     .popular-badge {
-      display: inline-block; margin-bottom: 12px;
-      background: rgba(232,160,32,0.15); border: 1px solid var(--accent);
-      color: #a06010; padding: 3px 12px; border-radius: 40px;
-      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      display: inline-block; 
+      margin-bottom: 12px;
+      background: rgba(232,160,32,0.15); 
+      border: 1px solid var(--accent);
+      color: #a06010; 
+      padding: 3px 12px; 
+      border-radius: 40px;
+      font-size: 0.75rem; 
+      font-weight: 700; 
+      text-transform: uppercase;
     }
-  </style>
+
+</style>
 </head>
 <body>
 
@@ -112,7 +238,7 @@
     <!-- Budget -->
     <div class="pkg-pane active" id="budget">
       <div class="pkg-card">
-        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Kigali city tour" loading="lazy" /></div>
+        <div class="pkg-img"><img src="Images/ki.jfif" alt="Kigali city tour" loading="lazy" /></div>
         <div class="pkg-body">
           <div class="pkg-top">
             <div><span class="badge badge-green">2 Days</span></div>
@@ -130,7 +256,7 @@
         </div>
       </div>
       <div class="pkg-card">
-        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu" loading="lazy" /></div>
+        <div class="pkg-img"><img src="Images/b.jfif" alt="Lake Kivu" loading="lazy" /></div>
         <div class="pkg-body">
           <div class="pkg-top">
             <div><span class="badge badge-green">3 Days</span></div>

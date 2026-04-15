@@ -7,7 +7,9 @@
   <title>Home | Wanderlust Rwanda</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* ---- Hero ---- */
+    /* =========================
+       HERO SECTION
+    ========================= */
     .hero {
       min-height: 100vh;
       margin-top: var(--nav-height);
@@ -15,89 +17,239 @@
       display: flex; align-items: center;
       position: relative; overflow: hidden;
     }
+
     .hero::before {
       content: '';
       position: absolute; inset: 0;
       background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h80v80H0z'/%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/svg%3E");
     }
-    .hero-content { position: relative; z-index: 1; max-width: 680px; }
-    .hero-eyebrow {
-      display: inline-block; margin-bottom: 20px;
-      background: rgba(232,160,32,0.15); border: 1px solid var(--accent);
-      color: var(--accent); padding: 6px 18px; border-radius: 40px;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-    }
-    .hero h1 { color: var(--white); margin-bottom: 20px; }
-    .hero h1 em { color: var(--accent); font-style: normal; }
-    .hero p { color: rgba(255,255,255,0.8); font-size: 1.15rem; margin-bottom: 36px; max-width: 520px; }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-scroll {
-      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
-      color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%,100% { transform: translateX(-50%) translateY(0); }
-      50%      { transform: translateX(-50%) translateY(8px); }
+
+    .hero-content {
+       position: relative; 
+       z-index: 1;
+       max-width: 680px; 
     }
 
-    /* ---- Features ---- */
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 28px; }
+    .hero-eyebrow {
+      display: inline-block; 
+      margin-bottom: 20px;
+      background: rgba(232,160,32,0.15); 
+      border: 1px solid var(--accent);
+      color: var(--accent); 
+      padding: 6px 18px; 
+      border-radius: 40px;
+      font-size: 0.82rem; 
+      font-weight: 700; 
+      letter-spacing: 1px; 
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+       color: var(--white); 
+       margin-bottom: 20px; 
+    }
+
+    .hero h1 em {
+       color: var(--accent); 
+       font-style: normal; 
+    }
+
+    .hero p {
+       color: rgba(255,255,255,0.8); 
+       font-size: 1.15rem; 
+       margin-bottom: 36px; 
+       max-width: 520px; 
+    }
+
+    .hero-btns {
+       display: flex; 
+       gap: 16px; 
+       flex-wrap: wrap; 
+    }
+
+    .hero-scroll {
+      position: absolute; 
+      bottom: 36px; 
+      left: 50%; 
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.5); 
+      font-size: 0.8rem; 
+      text-align: center;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% {
+         transform: translateX(-50%) translateY(0); 
+      }
+
+      50% {
+         transform: translateX(-50%) translateY(8px); 
+      }
+    }
+
+    /* =========================
+       FEATURES SECTION
+    ========================= */
+    .features {
+       display: grid; 
+       grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); 
+       gap: 28px; 
+    }
+
     .feature {
       text-align: center; padding: 2rem 1.5rem;
-      background: var(--white); border-radius: var(--radius-md);
+      background: var(--white); 
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition);
     }
-    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .feature:hover { 
+      transform: translateY(-4px); 
+      box-shadow: var(--shadow-md); 
+    }
+
     .feature-icon {
-      width: 60px; height: 60px; border-radius: 50%;
+      width: 60px; 
+      height: 60px; 
+      border-radius: 50%;
       background: rgba(26,107,74,0.1);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px; font-size: 1.6rem;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      margin: 0 auto 16px; 
+      font-size: 1.6rem;
     }
-    .feature h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .feature p  { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
 
-    /* ---- Destinations ---- */
-    .dest-card { position: relative; border-radius: var(--radius-md); overflow: hidden; height: 300px; cursor: pointer; }
-    .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-    .dest-card:hover img { transform: scale(1.08); }
+    .feature h3 {
+       font-size: 1.05rem; 
+       margin-bottom: 8px; 
+    }
+
+    .feature p  {
+       color: var(--text-muted); 
+       font-size: 0.9rem; 
+       margin: 0; 
+    }
+
+    /* =========================
+       DESTINATIONS SECTION
+    ========================= */
+    .dest-card {
+       position: relative; 
+       border-radius: var(--radius-md); 
+       overflow: hidden; 
+       height: 300px; 
+       cursor: pointer; 
+    }
+
+    .dest-card img {
+       width: 100%; 
+       height: 100%; 
+       object-fit: cover; 
+       transition: transform 0.5s ease; 
+    }
+
+    .dest-card:hover img {
+       transform: scale(1.08); 
+    }
+
     .dest-overlay {
-      position: absolute; inset: 0;
+      position: absolute; 
+      inset: 0;
       background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+      display: flex; 
+      flex-direction: column; 
+      justify-content: flex-end; 
+      padding: 1.5rem;
     }
-    .dest-overlay h3 { color: var(--white); font-size: 1.3rem; }
-    .dest-overlay p  { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 0; }
 
-    /* ---- Testimonials ---- */
-    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px; }
+    .dest-overlay h3 {
+       color: var(--white); 
+       font-size: 1.3rem; 
+    }
+
+    .dest-overlay p  {
+       color: rgba(255,255,255,0.75); 
+       font-size: 0.9rem; 
+       margin: 0; 
+    }
+
+    /* =========================
+       TESTIMONIALS SECTION
+    ========================= */
+    .testimonials {
+       display: grid; 
+       grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); 
+       gap: 24px; 
+    }
+
     .testimonial {
-      background: var(--white); border-radius: var(--radius-md);
-      padding: 1.75rem; box-shadow: var(--shadow-sm);
+      background: var(--white); 
+      border-radius: var(--radius-md);
+      padding: 1.75rem; 
+      box-shadow: var(--shadow-sm);
       border-left: 4px solid var(--accent);
     }
-    .testimonial p { font-style: italic; color: var(--text); margin-bottom: 16px; }
-    .testimonial-author { display: flex; align-items: center; gap: 12px; }
-    .testimonial-avatar {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--primary); color: var(--white);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.9rem;
-    }
-    .testimonial-name { font-weight: 700; font-size: 0.9rem; }
-    .testimonial-role { font-size: 0.8rem; color: var(--text-muted); }
 
-    /* ---- CTA Banner ---- */
+    .testimonial p {
+       font-style: italic; 
+       color: var(--text); 
+       margin-bottom: 16px; 
+    }
+
+    .testimonial-author {
+       display: flex; 
+       align-items: center; 
+       gap: 12px; 
+    }
+
+    .testimonial-avatar {
+      width: 42px; 
+      height: 42px; 
+      border-radius: 50%;
+      background: var(--primary); 
+      color: var(--white);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 700; 
+      font-size: 0.9rem;
+    }
+
+    .testimonial-name {
+       font-weight: 700; 
+       font-size: 0.9rem; 
+    }
+
+    .testimonial-role {
+       font-size: 0.8rem; 
+       color: var(--text-muted); 
+    }
+
+    /* =========================
+       CTA BANNER SECTION
+    ========================= */
     .cta-banner {
       background: linear-gradient(135deg, var(--primary) 0%, #0d4a32 100%);
-      border-radius: var(--radius-lg); padding: 56px 48px;
-      text-align: center; color: var(--white);
+      border-radius: var(--radius-lg); 
+      padding: 56px 48px;
+      text-align: center; 
+      color: var(--white);
     }
-    .cta-banner h2 { color: var(--white); margin-bottom: 12px; }
-    .cta-banner p  { color: rgba(255,255,255,0.8); margin-bottom: 28px; font-size: 1.05rem; }
-  </style>
+
+    .cta-banner h2 {
+       color: var(--white); 
+       margin-bottom: 12px; 
+    }
+
+    .cta-banner p  {
+       color: rgba(255,255,255,0.8); 
+       margin-bottom: 28px; 
+       font-size: 1.05rem; 
+    }
+</style>
 </head>
 <body>
 
@@ -197,21 +349,21 @@
     </div>
     <div class="cards-grid">
       <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=70" alt="Volcanoes National Park Rwanda" loading="lazy" />
+        <img src="Images/a.jpg" alt="Volcanoes National Park Rwanda" loading="lazy" />
         <div class="dest-overlay">
           <h3>Volcanoes National Park</h3>
           <p>Home of the mountain gorilla</p>
         </div>
       </div>
       <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu Rwanda" loading="lazy" />
+        <img src="Images/b.jfif" alt="Lake Kivu Rwanda" loading="lazy" />
         <div class="dest-overlay">
           <h3>Lake Kivu</h3>
           <p>Tranquil shores & island retreats</p>
         </div>
       </div>
       <div class="dest-card">
-        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Nyungwe Forest Rwanda" loading="lazy" />
+        <img src="Images/c.jfif" alt="Nyungwe Forest Rwanda" loading="lazy" />
         <div class="dest-overlay">
           <h3>Nyungwe Forest</h3>
           <p>Canopy walks & chimpanzee trails</p>

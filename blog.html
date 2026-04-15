@@ -7,49 +7,166 @@
   <title>Blog | Wanderlust Rwanda</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
 
+    /* =========================
+       BLOG GRID SECTION
+    ========================= */
+    .blog-grid {
+       display: grid; 
+       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+       gap: 32px; 
+    }
+
+    /* =========================
+       BLOG CARD DESIGN
+    ========================= */
     .blog-card {
-      background: var(--white); border-radius: var(--radius-md);
-      overflow: hidden; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column;
+      background: var(--white); 
+      border-radius: var(--radius-md);
+      overflow: hidden; 
+      box-shadow: var(--shadow-sm);
+      display: flex; 
+      flex-direction: column;
       transition: transform var(--transition), box-shadow var(--transition);
     }
-    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-    .blog-img { height: 220px; overflow: hidden; }
-    .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-    .blog-card:hover .blog-img img { transform: scale(1.06); }
-    .blog-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-    .blog-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .blog-meta time { font-size: 0.8rem; color: var(--text-muted); }
-    .blog-body h3 { margin-bottom: 10px; font-size: 1.15rem; line-height: 1.3; }
-    .blog-body p  { color: var(--text-muted); font-size: 0.92rem; flex: 1; margin-bottom: 16px; }
+
+    .blog-card:hover {
+       transform: translateY(-5px); 
+       box-shadow: var(--shadow-lg); 
+    }
+
+    /* =========================
+       BLOG IMAGE SECTION
+    ========================= */
+    .blog-img { 
+      height: 220px; 
+      overflow: hidden; 
+    }
+
+    .blog-img img {
+       width: 100%; 
+       height: 100%; 
+       object-fit: cover; 
+       transition: transform 0.5s; 
+    }
+
+    .blog-card:hover .blog-img img {
+       transform: scale(1.06); 
+    }
+
+    /* =========================
+       BLOG CONTENT BODY
+    ========================= */
+    .blog-body {
+       padding: 1.5rem; 
+       flex: 1; 
+       display: flex; 
+       flex-direction: column; 
+    }
+
+    .blog-meta {
+       display: flex; 
+       gap: 12px; 
+       align-items: center; 
+       margin-bottom: 10px; 
+    }
+
+    .blog-meta time {
+       font-size: 0.8rem; 
+       color: var(--text-muted); 
+    }
+
+    .blog-body h3 {
+       margin-bottom: 10px; 
+       font-size: 1.15rem; 
+       line-height: 1.3; 
+    }
+
+    .blog-body p  {
+       color: var(--text-muted); 
+       font-size: 0.92rem; 
+       flex: 1; 
+       margin-bottom: 16px; 
+    }
+
+    /* =========================
+       READ MORE LINK
+    ========================= */
     .read-more {
-      color: var(--primary); font-weight: 700; font-size: 0.9rem;
-      display: flex; align-items: center; gap: 6px;
+      color: var(--primary); 
+      font-weight: 700; 
+      font-size: 0.9rem;
+      display: flex; 
+      align-items: center; 
+      gap: 6px;
       transition: gap var(--transition);
     }
-    .read-more:hover { gap: 10px; }
 
+    .read-more:hover {
+       gap: 10px; 
+    }
+
+    /* =========================
+       FEATURED POST SECTION
+    ========================= */
     .featured-post {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-      background: var(--white); border-radius: var(--radius-md);
-      overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 48px;
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 0;
+      background: var(--white); 
+      border-radius: var(--radius-md);
+      overflow: hidden; 
+      box-shadow: var(--shadow-md); 
+      margin-bottom: 48px;
     }
-    .featured-post .feat-img { height: 380px; overflow: hidden; }
-    .featured-post .feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-    .featured-post:hover .feat-img img { transform: scale(1.04); }
-    .featured-post .feat-body {
-      padding: 2.5rem; display: flex; flex-direction: column; justify-content: center;
-    }
-    .featured-post .feat-body h2 { font-size: 1.6rem; margin-bottom: 12px; }
-    .featured-post .feat-body p  { color: var(--text-muted); margin-bottom: 20px; }
 
-    @media (max-width: 700px) {
-      .featured-post { grid-template-columns: 1fr; }
-      .featured-post .feat-img { height: 240px; }
+    .featured-post .feat-img {
+       height: 380px; 
+       overflow: hidden; 
     }
-  </style>
+
+    .featured-post .feat-img img {
+       width: 100%; 
+       height: 100%; 
+       object-fit: cover; 
+       transition: transform 0.5s; 
+    }
+
+    .featured-post:hover .feat-img img {
+       transform: scale(1.04); 
+    }
+
+    .featured-post .feat-body {
+      padding: 2.5rem; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center;
+    }
+
+    .featured-post .feat-body h2 {
+       font-size: 1.6rem; 
+       margin-bottom: 12px; 
+    }
+
+    .featured-post .feat-body p  {
+       color: var(--text-muted); 
+       margin-bottom: 20px; 
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================= */
+    @media (max-width: 700px) {
+      .featured-post {
+         grid-template-columns: 1fr; 
+      }
+
+      .featured-post .feat-img {
+         height: 240px; 
+      }
+    }
+
+</style>
 </head>
 <body>
 
@@ -101,7 +218,7 @@
     </div>
     <a href="#" class="featured-post">
       <div class="feat-img">
-        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=70" alt="Gorilla trekking guide" loading="lazy" />
+        <img src="Images/a.jpg" alt="Gorilla trekking guide" loading="lazy" />
       </div>
       <div class="feat-body">
         <span class="badge badge-green" style="margin-bottom:12px;">Wildlife</span>
@@ -120,7 +237,7 @@
     <div class="blog-grid">
 
       <article class="blog-card">
-        <div class="blog-img"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Rwanda tips" loading="lazy" /></div>
+        <div class="blog-img"><img src="Images/rwanda.jfif" alt="Rwanda tips" loading="lazy" /></div>
         <div class="blog-body">
           <div class="blog-meta">
             <span class="badge badge-amber">Travel Tips</span>
@@ -133,7 +250,7 @@
       </article>
 
       <article class="blog-card">
-        <div class="blog-img"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu" loading="lazy" /></div>
+        <div class="blog-img"><img src="Images/lake kivu.jfif" alt="Lake Kivu" loading="lazy" /></div>
         <div class="blog-body">
           <div class="blog-meta">
             <span class="badge badge-dark">Destination</span>
@@ -146,7 +263,7 @@
       </article>
 
       <article class="blog-card">
-        <div class="blog-img"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=70" alt="Rwandan food and culture" loading="lazy" /></div>
+        <div class="blog-img"><img src="Images/food.jfif" alt="Rwandan food and culture" loading="lazy" /></div>
         <div class="blog-body">
           <div class="blog-meta">
             <span class="badge badge-green">Culture</span>
@@ -159,7 +276,7 @@
       </article>
 
       <article class="blog-card">
-        <div class="blog-img"><img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=70" alt="Akagera National Park" loading="lazy" /></div>
+        <div class="blog-img"><img src="Images/akagera.jfif" alt="Akagera National Park" loading="lazy" /></div>
         <div class="blog-body">
           <div class="blog-meta">
             <span class="badge badge-amber">Wildlife</span>
@@ -172,7 +289,7 @@
       </article>
 
       <article class="blog-card">
-        <div class="blog-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=70" alt="Kigali city" loading="lazy" /></div>
+        <div class="blog-img"><img src="Images/ki.jfif" alt="Kigali city" loading="lazy" /></div>
         <div class="blog-body">
           <div class="blog-meta">
             <span class="badge badge-dark">City Guide</span>
