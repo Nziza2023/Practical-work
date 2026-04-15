@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Wanderlust Rwanda – get in touch to plan your Rwanda adventure." />
+  <title>Contact | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; }
+
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p  { color: var(--text-muted); margin-bottom: 28px; }
+
+    .info-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .info-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(26,107,74,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-content strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 2px; }
+    .info-content a, .info-content p { color: var(--text); font-size: 0.95rem; margin: 0; text-decoration: none; }
+    .info-content a:hover { color: var(--primary); }
+
+    .form-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 2.5rem; box-shadow: var(--shadow-md);
+    }
+    .form-card h3 { margin-bottom: 4px; }
+    .form-card > p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .map-placeholder {
+      margin-top: 32px; border-radius: var(--radius-md); overflow: hidden;
+      background: linear-gradient(135deg, #1a6b4a 0%, #0d4a32 100%);
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); font-size: 0.95rem; text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta active">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+    <h1>Contact Us</h1>
+    <p>We'd love to help you plan your Rwanda adventure</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Our team is available Monday to Saturday, 8am–6pm East Africa Time. We typically respond within 4 hours.</p>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <strong>Address</strong>
+            <p>KN 5 Rd, Kacyiru<br/>Kigali, Rwanda</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-content">
+            <strong>Phone</strong>
+            <a href="tel:+250788000000">+250 788 000 000</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-content">
+            <strong>Email</strong>
+            <a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-content">
+            <strong>Business Hours</strong>
+            <p>Mon – Sat: 8:00 AM – 6:00 PM (EAT)<br/>Sunday: Emergency only</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          📍 KN 5 Rd, Kacyiru, Kigali<br/>
+          <small style="display:block;margin-top:6px;font-size:0.8rem;">Map would be embedded here via Google Maps API</small>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-card">
+        <h3>Send Us a Message</h3>
+        <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Jean Bizimana" autocomplete="name" />
+              <span class="error-msg" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+              <span class="error-msg" id="emailError"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+250 7XX XXX XXX" autocomplete="tel" />
+              <span class="error-msg" id="phoneError"></span>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <select id="subject" name="subject">
+                <option value="">Select a topic…</option>
+                <option>Gorilla Trekking Enquiry</option>
+                <option>Package Booking</option>
+                <option>Custom Itinerary Request</option>
+                <option>General Question</option>
+                <option>Other</option>
+              </select>
+              <span class="error-msg" id="subjectError"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us about your travel dates, group size, and interests…"></textarea>
+            <span class="error-msg" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">
+            Send Message ✈
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          ✅ Thank you! Your message has been received. We'll be in touch within 4 hours.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Strip -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+      <div style="padding:1.5rem;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);">
+        <h3 style="font-size:1rem;margin-bottom:8px;">Do I need a visa for Rwanda?</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">Most nationalities receive a 30-day visa on arrival. Citizens of African Union member states enter visa-free. We can assist with paperwork.</p>
+      </div>
+      <div style="padding:1.5rem;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);">
+        <h3 style="font-size:1rem;margin-bottom:8px;">When is the best time to visit?</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">The dry seasons (June–Sept and Jan–Feb) are best for gorilla trekking and safaris. But Rwanda is beautiful year-round.</p>
+      </div>
+      <div style="padding:1.5rem;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);">
+        <h3 style="font-size:1rem;margin-bottom:8px;">How far in advance should I book?</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">Gorilla permits sell out fast — we recommend booking 3–6 months ahead. Other tours can be arranged with 2–4 weeks' notice.</p>
+      </div>
+      <div style="padding:1.5rem;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);">
+        <h3 style="font-size:1rem;margin-bottom:8px;">Is Rwanda safe for tourists?</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">Rwanda is consistently ranked as one of Africa's safest countries, with very low crime rates and an exceptionally clean, well-organised capital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

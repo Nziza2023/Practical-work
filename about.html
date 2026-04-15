@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about Wanderlust Rwanda – our story, our team, and our mission." />
+  <title>About Us | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img { border-radius: var(--radius-lg); overflow: hidden; height: 420px; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-story h2 { margin-bottom: 16px; }
+    .about-story p { color: var(--text-muted); margin-bottom: 1rem; }
+
+    .counters-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 24px; margin: 48px 0 0;
+    }
+    .counter-card {
+      text-align: center; padding: 1.5rem;
+      background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .counter-num {
+      font-family: var(--font-head);
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--primary); display: block;
+    }
+    .counter-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 28px; }
+    .team-card {
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .team-photo {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary) 0%, #2d8f60 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 3rem; color: var(--white);
+    }
+    .team-info { padding: 1.25rem; }
+    .team-info h3 { font-size: 1rem; margin-bottom: 4px; }
+    .team-info .role { font-size: 0.85rem; color: var(--primary); font-weight: 700; margin-bottom: 8px; }
+    .team-info p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 20px; }
+    .value-item {
+      padding: 1.5rem; border-left: 4px solid var(--accent);
+      background: var(--white); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .value-item h3 { font-size: 1rem; margin-bottom: 8px; }
+    .value-item p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+    @media (max-width: 768px) {
+      .about-story { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero" aria-labelledby="page-title">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / About Us</div>
+    <h1 id="page-title">About Us</h1>
+    <p>The passionate team behind your Rwanda adventure</p>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="section">
+  <div class="container">
+    <div class="about-story">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=700&q=70" alt="Rwanda landscape at sunrise" loading="lazy" />
+      </div>
+      <div>
+        <span class="badge badge-green">Our Story</span>
+        <h2 style="margin-top:12px;">Born from a Love of Rwanda</h2>
+        <p>Founded in 2012 by lifelong Rwandan guide Emmanuel Nkurunziza, Wanderlust Rwanda started as a one-man operation offering gorilla trekking tours to a handful of adventurous visitors each year.</p>
+        <p>Today we are a team of 25 passionate professionals, guiding over 1,500 guests annually across Rwanda's most spectacular landscapes — from the misty peaks of the Virunga volcanoes to the tranquil shores of Lake Kivu.</p>
+        <p>Our mission is simple: to share the beauty, culture, and warmth of Rwanda with the world, while ensuring that every visit benefits the local communities and ecosystems we love.</p>
+        <a href="packages.html" class="btn btn-green" style="margin-top:8px;">Explore Our Packages</a>
+      </div>
+    </div>
+
+    <!-- Counters -->
+    <div class="counters-row">
+      <div class="counter-card">
+        <span class="counter-num" data-target="1500">0</span>
+        <span class="counter-label">Guests per year</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" data-target="12">0</span>
+        <span class="counter-label">Years experience</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" data-target="25">0</span>
+        <span class="counter-label">Team members</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-num" data-target="98">0</span>
+        <span class="counter-label">% satisfaction rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Values -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Core Values</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <h3>🌱 Sustainability</h3>
+        <p>We protect Rwanda's ecosystems through low-impact tourism and conservation partnerships.</p>
+      </div>
+      <div class="value-item">
+        <h3>🤝 Community</h3>
+        <p>A portion of every booking supports local schools, health clinics, and artisan cooperatives.</p>
+      </div>
+      <div class="value-item">
+        <h3>🏆 Excellence</h3>
+        <p>We hold ourselves to the highest standards in service, safety, and attention to detail.</p>
+      </div>
+      <div class="value-item">
+        <h3>🔍 Authenticity</h3>
+        <p>We create genuine encounters with culture and wildlife — not tourist-packaged simulations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Meet Our Team</h2>
+      <div class="divider"></div>
+      <p>Local experts with world-class hospitality training.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo">EN</div>
+        <div class="team-info">
+          <h3>Emmanuel Nkurunziza</h3>
+          <div class="role">Founder & Lead Guide</div>
+          <p>15+ years guiding in Volcanoes National Park. Gorilla trekking specialist.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(135deg, #7a3f00 0%, #c06020 100%);">AM</div>
+        <div class="team-info">
+          <h3>Aline Mukamana</h3>
+          <div class="role">Operations Manager</div>
+          <p>Expert in logistics, partnerships, and ensuring every trip runs flawlessly.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(135deg, #0d3a6e 0%, #185fa5 100%);">JB</div>
+        <div class="team-info">
+          <h3>Jean-Baptiste Habimana</h3>
+          <div class="role">Cultural Tour Guide</div>
+          <p>Historian and storyteller who brings Rwanda's rich heritage to life.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(135deg, #5e1f5e 0%, #9e4fa8 100%);">GU</div>
+        <div class="team-info">
+          <h3>Grace Uwineza</h3>
+          <div class="role">Guest Relations</div>
+          <p>Ensures every guest feels welcomed, supported, and valued from first contact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

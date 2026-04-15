@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wanderlust Rwanda travel blog – tips, stories, and inspiration for your Rwanda trip." />
+  <title>Blog | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+
+    .blog-card {
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .blog-img { height: 220px; overflow: hidden; }
+    .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .blog-card:hover .blog-img img { transform: scale(1.06); }
+    .blog-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .blog-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .blog-meta time { font-size: 0.8rem; color: var(--text-muted); }
+    .blog-body h3 { margin-bottom: 10px; font-size: 1.15rem; line-height: 1.3; }
+    .blog-body p  { color: var(--text-muted); font-size: 0.92rem; flex: 1; margin-bottom: 16px; }
+    .read-more {
+      color: var(--primary); font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; gap: 6px;
+      transition: gap var(--transition);
+    }
+    .read-more:hover { gap: 10px; }
+
+    .featured-post {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 48px;
+    }
+    .featured-post .feat-img { height: 380px; overflow: hidden; }
+    .featured-post .feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .featured-post:hover .feat-img img { transform: scale(1.04); }
+    .featured-post .feat-body {
+      padding: 2.5rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .featured-post .feat-body h2 { font-size: 1.6rem; margin-bottom: 12px; }
+    .featured-post .feat-body p  { color: var(--text-muted); margin-bottom: 20px; }
+
+    @media (max-width: 700px) {
+      .featured-post { grid-template-columns: 1fr; }
+      .featured-post .feat-img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Blog</div>
+    <h1>Travel Blog</h1>
+    <p>Stories, tips, and inspiration from the land of a thousand hills</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Featured Post -->
+    <div class="section-header">
+      <h2>Featured Article</h2>
+      <div class="divider"></div>
+    </div>
+    <a href="#" class="featured-post">
+      <div class="feat-img">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=70" alt="Gorilla trekking guide" loading="lazy" />
+      </div>
+      <div class="feat-body">
+        <span class="badge badge-green" style="margin-bottom:12px;">Wildlife</span>
+        <h2>Your Complete Guide to Gorilla Trekking in Rwanda</h2>
+        <p>Everything you need to know before booking your trek — from permits and fitness requirements to what to wear and how to behave around mountain gorillas.</p>
+        <time style="font-size:0.82rem;color:var(--text-muted);display:block;margin-bottom:20px;">October 12, 2024 · 8 min read</time>
+        <span class="read-more">Read Full Article →</span>
+      </div>
+    </a>
+
+    <!-- Blog Grid -->
+    <div class="section-header" style="margin-top:16px;">
+      <h2>Latest Posts</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="blog-grid">
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Rwanda tips" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-amber">Travel Tips</span>
+            <time>Sept 28, 2024</time>
+          </div>
+          <h3>10 Things to Know Before Visiting Rwanda for the First Time</h3>
+          <p>From visa requirements and currency to cultural etiquette and the best time to visit — our insider guide has you covered.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-dark">Destination</span>
+            <time>Sept 15, 2024</time>
+          </div>
+          <h3>Lake Kivu: Rwanda's Hidden Gem That Deserves More Attention</h3>
+          <p>Beyond the gorillas, Lake Kivu offers island escapes, water sports, and some of the most tranquil sunsets in all of Africa.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=70" alt="Rwandan food and culture" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-green">Culture</span>
+            <time>August 30, 2024</time>
+          </div>
+          <h3>A Foodie's Guide to Eating in Rwanda: Dishes You Must Try</h3>
+          <p>From Ugali and Isombe to fresh tilapia from Lake Kivu — discover the rich and flavourful world of Rwandan cuisine.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=70" alt="Akagera National Park" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-amber">Wildlife</span>
+            <time>August 10, 2024</time>
+          </div>
+          <h3>Akagera National Park: Rwanda's Big Five Safari Destination</h3>
+          <p>Rwanda's only savannah national park is home to lions, elephants, and hippos — and it's closer than you think.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=70" alt="Kigali city" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-dark">City Guide</span>
+            <time>July 22, 2024</time>
+          </div>
+          <h3>48 Hours in Kigali: The Ultimate Weekend City Guide</h3>
+          <p>Africa's most liveable city has world-class restaurants, vibrant nightlife, and powerful history. Here's how to spend two days.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Nyungwe Forest" loading="lazy" /></div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="badge badge-green">Adventure</span>
+            <time>July 5, 2024</time>
+          </div>
+          <h3>Walking on Air: The Nyungwe Forest Canopy Walk Experience</h3>
+          <p>Suspended 70 metres above the ancient forest floor — the Nyungwe canopy walk is unlike anything else in Africa.</p>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rwanda tour packages – budget, standard, and luxury. Choose your perfect adventure." />
+  <title>Packages | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pkg-tabs {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .pkg-tab {
+      padding: 12px 32px; border-radius: 40px;
+      border: 1.5px solid var(--border);
+      background: var(--white); font-family: var(--font-body);
+      font-size: 0.95rem; font-weight: 700; color: var(--text);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .pkg-tab:hover    { border-color: var(--primary); color: var(--primary); }
+    .pkg-tab.active   { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+    .pkg-pane { display: none; }
+    .pkg-pane.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 28px; }
+
+    .pkg-card {
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .pkg-card.featured { border: 2px solid var(--primary); }
+    .pkg-img { height: 200px; overflow: hidden; }
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .pkg-card:hover .pkg-img img { transform: scale(1.06); }
+    .pkg-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .pkg-price { font-family: var(--font-head); font-size: 1.6rem; color: var(--primary); font-weight: 700; }
+    .pkg-price small { font-size: 0.75rem; font-family: var(--font-body); color: var(--text-muted); font-weight: 400; }
+    .pkg-body h3 { margin-bottom: 8px; }
+    .pkg-body p  { color: var(--text-muted); font-size: 0.92rem; flex: 1; margin-bottom: 16px; }
+    .pkg-includes { border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 16px; }
+    .pkg-includes li {
+      font-size: 0.87rem; color: var(--text); padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pkg-includes li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+    .popular-badge {
+      display: inline-block; margin-bottom: 12px;
+      background: rgba(232,160,32,0.15); border: 1px solid var(--accent);
+      color: #a06010; padding: 3px 12px; border-radius: 40px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html" class="active">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Packages</div>
+    <h1>Tour Packages</h1>
+    <p>Handcrafted itineraries for every budget and travel style</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Choose Your Package</h2>
+      <div class="divider"></div>
+      <p>All packages include professional guides, transport, and 24/7 support. Prices are per person.</p>
+    </div>
+
+    <div class="pkg-tabs">
+      <button class="pkg-tab active" data-target="budget">Budget</button>
+      <button class="pkg-tab" data-target="standard">Standard</button>
+      <button class="pkg-tab" data-target="luxury">Luxury</button>
+    </div>
+
+    <!-- Budget -->
+    <div class="pkg-pane active" id="budget">
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Kigali city tour" loading="lazy" /></div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <div><span class="badge badge-green">2 Days</span></div>
+            <div class="pkg-price">$120 <small>/person</small></div>
+          </div>
+          <h3>Kigali City Explorer</h3>
+          <p>Discover Rwanda's clean, vibrant capital. Visit the Genocide Memorial, craft markets, and enjoy authentic Rwandan cuisine.</p>
+          <ul class="pkg-includes">
+            <li>Airport transfer included</li>
+            <li>Licensed city guide</li>
+            <li>2 breakfasts, 1 dinner</li>
+            <li>Genocide Memorial entry</li>
+          </ul>
+          <a href="contact.html" class="btn btn-green">Book This Package</a>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu" loading="lazy" /></div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <div><span class="badge badge-green">3 Days</span></div>
+            <div class="pkg-price">$190 <small>/person</small></div>
+          </div>
+          <h3>Lake Kivu Weekend</h3>
+          <p>Escape to the serene shores of Lake Kivu for a relaxing weekend of boat rides, beach time, and local fish cuisine.</p>
+          <ul class="pkg-includes">
+            <li>Return road transport</li>
+            <li>Guesthouse accommodation</li>
+            <li>Boat tour of the lake</li>
+            <li>All breakfasts included</li>
+          </ul>
+          <a href="contact.html" class="btn btn-green">Book This Package</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Standard -->
+    <div class="pkg-pane" id="standard">
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=70" alt="Gorilla trekking" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="popular-badge">★ Most Popular</span>
+          <div class="pkg-top">
+            <div><span class="badge badge-amber">5 Days</span></div>
+            <div class="pkg-price">$2,200 <small>/person</small></div>
+          </div>
+          <h3>Gorilla & Culture Classic</h3>
+          <p>The essential Rwanda experience: gorilla trekking in Volcanoes NP, cultural village visits, and a stay in Kigali.</p>
+          <ul class="pkg-includes">
+            <li>Gorilla trekking permit</li>
+            <li>3-star lodge accommodation</li>
+            <li>All meals included</li>
+            <li>Full-day cultural tour</li>
+            <li>Airport transfers</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Book This Package</a>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Nyungwe chimp trek" loading="lazy" /></div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <div><span class="badge badge-amber">4 Days</span></div>
+            <div class="pkg-price">$480 <small>/person</small></div>
+          </div>
+          <h3>Nyungwe Forest Adventure</h3>
+          <p>Chimpanzee trekking, canopy walk, and birdwatching in the ancient Nyungwe Forest with 3-star lodge stays.</p>
+          <ul class="pkg-includes">
+            <li>Chimp trekking permit</li>
+            <li>Canopy walk entry</li>
+            <li>3-star forest lodge</li>
+            <li>All meals + guide</li>
+          </ul>
+          <a href="contact.html" class="btn btn-green">Book This Package</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luxury -->
+    <div class="pkg-pane" id="luxury">
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=70" alt="Luxury Rwanda safari" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="popular-badge">★ Best Experience</span>
+          <div class="pkg-top">
+            <div><span class="badge badge-dark">8 Days</span></div>
+            <div class="pkg-price">$6,800 <small>/person</small></div>
+          </div>
+          <h3>Ultimate Rwanda Luxury Safari</h3>
+          <p>Rwanda's absolute best: gorilla trekking, Akagera Big Five safari, Nyungwe canopy, and stays in Rwanda's finest lodges.</p>
+          <ul class="pkg-includes">
+            <li>2× gorilla trekking permits</li>
+            <li>5-star lodge accommodation</li>
+            <li>Private charter transport</li>
+            <li>All meals & premium drinks</li>
+            <li>Private guide throughout</li>
+            <li>Hot air balloon – Akagera</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Book This Package</a>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu luxury retreat" loading="lazy" /></div>
+        <div class="pkg-body">
+          <div class="pkg-top">
+            <div><span class="badge badge-dark">5 Days</span></div>
+            <div class="pkg-price">$2,400 <small>/person</small></div>
+          </div>
+          <h3>Lake Kivu Luxury Retreat</h3>
+          <p>A premium lakeside escape at a boutique 5-star resort with private island excursions, spa treatments, and gourmet dining.</p>
+          <ul class="pkg-includes">
+            <li>5-star beachfront villa</li>
+            <li>Private island day trip</li>
+            <li>Sunset cruise included</li>
+            <li>Spa & wellness access</li>
+          </ul>
+          <a href="contact.html" class="btn btn-green">Book This Package</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

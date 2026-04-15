@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse our Rwanda photo gallery – wildlife, landscapes, culture, and more." />
+  <title>Gallery | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 8px 22px; border-radius: 40px; border: 1.5px solid var(--border);
+      background: var(--white); font-family: var(--font-body);
+      font-size: 0.88rem; font-weight: 700; color: var(--text);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary); color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius-md); overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(15,26,20,0); transition: background 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:hover .gallery-item-overlay {
+      background: rgba(15,26,20,0.42);
+    }
+    .gallery-item-overlay span {
+      color: var(--white); font-size: 2rem; opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-item-overlay span { opacity: 1; }
+    .gallery-item[data-cat].hidden { display: none; }
+
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 10px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+      color: var(--white); font-size: 0.82rem; font-weight: 700;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Gallery</div>
+    <h1>Photo Gallery</h1>
+    <p>A glimpse into the beauty waiting for you in Rwanda</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter buttons -->
+    <div class="filter-bar" role="group" aria-label="Filter gallery by category">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+      <button class="filter-btn" data-filter="landscape">Landscapes</button>
+      <button class="filter-btn" data-filter="culture">Culture</button>
+      <button class="filter-btn" data-filter="accommodation">Accommodation</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-cat="wildlife">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=70" alt="Mountain gorilla family in Volcanoes National Park" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Mountain Gorillas – Volcanoes NP</div>
+      </div>
+
+      <div class="gallery-item" data-cat="landscape">
+        <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Rwanda hills at sunrise" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Thousand Hills at Sunrise</div>
+      </div>
+
+      <div class="gallery-item" data-cat="wildlife">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Nyungwe forest canopy" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Nyungwe Forest Canopy Walk</div>
+      </div>
+
+      <div class="gallery-item" data-cat="landscape">
+        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu sunset" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Lake Kivu at Golden Hour</div>
+      </div>
+
+      <div class="gallery-item" data-cat="culture">
+        <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=70" alt="Rwandan traditional dance" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Traditional Intore Dance</div>
+      </div>
+
+      <div class="gallery-item" data-cat="accommodation">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=70" alt="Luxury lodge Rwanda" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Virunga Lodge – Luxury Escape</div>
+      </div>
+
+      <div class="gallery-item" data-cat="landscape">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=70" alt="Kigali city skyline" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Kigali – Africa's Cleanest City</div>
+      </div>
+
+      <div class="gallery-item" data-cat="wildlife">
+        <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=70" alt="Elephant in Akagera National Park" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Elephant – Akagera National Park</div>
+      </div>
+
+      <div class="gallery-item" data-cat="culture">
+        <img src="https://images.unsplash.com/photo-1606041011872-596597976b25?w=600&q=70" alt="Rwanda market and crafts" loading="lazy" />
+        <div class="gallery-item-overlay"><span>🔍</span></div>
+        <div class="gallery-caption">Kigali Artisan Market</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Gallery filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.classList.remove('hidden');
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

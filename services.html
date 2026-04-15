@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wanderlust Rwanda services – gorilla trekking, cultural tours, safari, and more." />
+  <title>Services | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .service-card {
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-img { height: 220px; overflow: hidden; }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .service-card:hover .service-img img { transform: scale(1.07); }
+    .service-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .service-body h3 { margin-bottom: 8px; }
+    .service-body p  { color: var(--text-muted); font-size: 0.93rem; flex: 1; margin-bottom: 16px; }
+    .service-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .service-meta strong { color: var(--primary); font-size: 1.05rem; }
+
+    .highlight-band {
+      background: var(--primary); color: var(--white);
+      padding: 48px 0; text-align: center;
+    }
+    .highlight-band h2 { color: var(--white); margin-bottom: 8px; }
+    .highlight-band p  { color: rgba(255,255,255,0.8); max-width: 540px; margin: 0 auto 24px; }
+
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 24px; }
+    .process-step { text-align: center; padding: 1.5rem; }
+    .step-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--accent); color: var(--dark);
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .process-step h3 { font-size: 1rem; margin-bottom: 8px; }
+    .process-step p  { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+  </style>
+</head>
+<body>
+
+<div class="clock-bar">
+  <span id="greeting">Welcome!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="about.html">About Us</a>
+  <a href="services.html">Services</a><a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a><a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Services</div>
+    <h1>Our Services</h1>
+    <p>Everything you need for the perfect Rwanda experience</p>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What We Offer</h2>
+      <div class="divider"></div>
+      <p>From wildlife encounters to cultural immersion, our services cover every aspect of Rwanda travel.</p>
+    </div>
+    <div class="cards-grid">
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=70" alt="Gorilla trekking" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-green" style="margin-bottom:10px;">Wildlife</span>
+          <h3>Gorilla Trekking</h3>
+          <p>Spend one magical hour in the presence of mountain gorillas in Volcanoes National Park — a life-defining experience.</p>
+          <div class="service-meta">
+            <span>⏱ Full day · Small groups</span>
+            <strong>From $1,500</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Chimpanzee trekking Nyungwe" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-green" style="margin-bottom:10px;">Wildlife</span>
+          <h3>Chimpanzee Trekking</h3>
+          <p>Track wild chimpanzees and colobus monkeys through the ancient Nyungwe Forest — one of Africa's oldest rainforests.</p>
+          <div class="service-meta">
+            <span>⏱ Half or full day</span>
+            <strong>From $90</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=600&q=70" alt="Cultural tours Kigali" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-amber" style="margin-bottom:10px;">Culture</span>
+          <h3>Cultural Tours</h3>
+          <p>Visit traditional villages, the Kigali Genocide Memorial, craft markets, and experience authentic Rwandan cuisine and dance.</p>
+          <div class="service-meta">
+            <span>⏱ Half day · Private guide</span>
+            <strong>From $60</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu kayaking" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-dark" style="margin-bottom:10px;">Adventure</span>
+          <h3>Lake Kivu Activities</h3>
+          <p>Kayaking, boat trips to the islands, sunset cruises, and lakeside beach relaxation on one of Africa's most beautiful lakes.</p>
+          <div class="service-meta">
+            <span>⏱ 2hrs – Full day</span>
+            <strong>From $40</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1495562569060-2eec283d3391?w=600&q=70" alt="Airport transfers Rwanda" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-amber" style="margin-bottom:10px;">Transfer</span>
+          <h3>Airport Transfers</h3>
+          <p>Comfortable, punctual, and professionally driven transfers between Kigali International Airport and your hotel or lodge.</p>
+          <div class="service-meta">
+            <span>⏱ On demand · 24/7</span>
+            <strong>From $30</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=70" alt="Luxury accommodation Rwanda" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <span class="badge badge-dark" style="margin-bottom:10px;">Accommodation</span>
+          <h3>Hotel & Lodge Booking</h3>
+          <p>We partner with Rwanda's finest lodges, eco-camps, and boutique hotels to find the perfect stay at every budget level.</p>
+          <div class="service-meta">
+            <span>⏱ All categories</span>
+            <strong>From $80/night</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <div class="divider"></div>
+      <p>From inquiry to your unforgettable adventure in 4 simple steps.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-circle">1</div>
+        <h3>Get in Touch</h3>
+        <p>Contact us by email, phone, or via the contact form. Tell us your dates and interests.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">2</div>
+        <h3>Custom Itinerary</h3>
+        <p>We design a tailored itinerary and send you a detailed proposal within 24 hours.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">3</div>
+        <h3>Confirm & Prepare</h3>
+        <p>Review, adjust, and confirm your booking. We handle all permits and logistics.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">4</div>
+        <h3>Enjoy Rwanda!</h3>
+        <p>Your guide meets you on arrival. Sit back and enjoy every moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="highlight-band">
+  <div class="container">
+    <h2>Ready to Book a Service?</h2>
+    <p>Get in touch and we will create a personalised proposal just for you.</p>
+    <a href="contact.html" class="btn btn-primary">Contact Us Now</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism in Rwanda.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+        <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+        <li>KN 5 Rd, Kigali, Rwanda</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Wanderlust Rwanda. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

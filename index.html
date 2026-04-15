@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wanderlust Rwanda – Discover breathtaking tourism experiences in the heart of Africa." />
+  <title>Home | Wanderlust Rwanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ---- Hero ---- */
+    .hero {
+      min-height: 100vh;
+      margin-top: var(--nav-height);
+      background: linear-gradient(160deg, #0d3d26 0%, #1a6b4a 55%, #2d8f60 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h80v80H0z'/%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-eyebrow {
+      display: inline-block; margin-bottom: 20px;
+      background: rgba(232,160,32,0.15); border: 1px solid var(--accent);
+      color: var(--accent); padding: 6px 18px; border-radius: 40px;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { color: var(--white); margin-bottom: 20px; }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero p { color: rgba(255,255,255,0.8); font-size: 1.15rem; margin-bottom: 36px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ---- Features ---- */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 28px; }
+    .feature {
+      text-align: center; padding: 2rem 1.5rem;
+      background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(26,107,74,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 1.6rem;
+    }
+    .feature h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .feature p  { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+    /* ---- Destinations ---- */
+    .dest-card { position: relative; border-radius: var(--radius-md); overflow: hidden; height: 300px; cursor: pointer; }
+    .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .dest-card:hover img { transform: scale(1.08); }
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+    }
+    .dest-overlay h3 { color: var(--white); font-size: 1.3rem; }
+    .dest-overlay p  { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 0; }
+
+    /* ---- Testimonials ---- */
+    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px; }
+    .testimonial {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 1.75rem; box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--accent);
+    }
+    .testimonial p { font-style: italic; color: var(--text); margin-bottom: 16px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+    }
+    .testimonial-name { font-weight: 700; font-size: 0.9rem; }
+    .testimonial-role { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ---- CTA Banner ---- */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d4a32 100%);
+      border-radius: var(--radius-lg); padding: 56px 48px;
+      text-align: center; color: var(--white);
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 12px; }
+    .cta-banner p  { color: rgba(255,255,255,0.8); margin-bottom: 28px; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+
+<!-- Clock Bar -->
+<div class="clock-bar">
+  <span id="greeting">Welcome, traveller!</span> &nbsp;|&nbsp;
+  <span id="clockDate"></span> &nbsp;|&nbsp;
+  <span id="clockTime"></span>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="packages.html">Packages</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">✈ Discover Africa's Jewel</span>
+      <h1 id="hero-heading">Your Dream <em>Rwanda</em><br/>Adventure Awaits</h1>
+      <p>From misty gorilla treks to serene lake shores and vibrant city culture — we craft unforgettable journeys through the land of a thousand hills.</p>
+      <div class="hero-btns">
+        <a href="packages.html" class="btn btn-primary">Explore Packages</a>
+        <a href="about.html" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">↓ Scroll to explore</div>
+</section>
+
+<!-- Features -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose Us?</h2>
+      <div class="divider"></div>
+      <p>We combine local expertise with world-class hospitality to give you an experience like no other.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🦍</div>
+        <h3>Expert Guides</h3>
+        <p>Certified, passionate local guides with years of experience in Rwanda's wilderness.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>Safe & Trusted</h3>
+        <p>Licensed by the Rwanda Development Board and fully insured for peace of mind.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <h3>Eco-Friendly</h3>
+        <p>Committed to sustainable tourism that protects Rwanda's natural heritage.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💼</div>
+        <h3>Tailored Trips</h3>
+        <p>Custom itineraries built around your budget, timeline, and travel style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Popular Destinations</h2>
+      <div class="divider"></div>
+      <p>Handpicked locations offering the very best of Rwanda's diverse landscape.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=70" alt="Volcanoes National Park Rwanda" loading="lazy" />
+        <div class="dest-overlay">
+          <h3>Volcanoes National Park</h3>
+          <p>Home of the mountain gorilla</p>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=600&q=70" alt="Lake Kivu Rwanda" loading="lazy" />
+        <div class="dest-overlay">
+          <h3>Lake Kivu</h3>
+          <p>Tranquil shores & island retreats</p>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=70" alt="Nyungwe Forest Rwanda" loading="lazy" />
+        <div class="dest-overlay">
+          <h3>Nyungwe Forest</h3>
+          <p>Canopy walks & chimpanzee trails</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Travellers Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"The gorilla trek was life-changing. Our guide was incredibly knowledgeable and made every moment special."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SE</div>
+          <div>
+            <div class="testimonial-name">Sarah Evans</div>
+            <div class="testimonial-role">London, UK · Gorilla Trek Package</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>"Wanderlust Rwanda handled every detail perfectly. Lake Kivu was breathtaking and the accommodation superb."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JM</div>
+          <div>
+            <div class="testimonial-name">Jean-Marc Dupont</div>
+            <div class="testimonial-role">Paris, France · Lakes & Culture Tour</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>"An absolutely seamless experience from first email to the final drop-off at the airport. Will return!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div>
+            <div class="testimonial-name">Amara Mensah</div>
+            <div class="testimonial-role">Accra, Ghana · Family Safari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Ready to Start Your Adventure?</h2>
+      <p>Let us build your perfect Rwanda itinerary. No obligations — just inspiration.</p>
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">🌿 Wanderlust <span>Rwanda</span></a>
+        <p>Your trusted partner for authentic, sustainable, and unforgettable tourism experiences in Rwanda and across East Africa.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@wanderlustrwanda.com">info@wanderlustrwanda.com</a></li>
+          <li><a href="tel:+250788000000">+250 788 000 000</a></li>
+          <li>KN 5 Rd, Kigali, Rwanda</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Wanderlust Rwanda. All rights reserved. | Tourism & Hospitality Website Project</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
